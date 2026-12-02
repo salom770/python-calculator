@@ -1,41 +1,119 @@
-language = input("اختر اللغة / Choose language (عربي / English): ").strip().lower()
+"""آلة حاسبة بسيطة تدعم العربية والإنجليزية."""
 
-if language in ["عربي", "العربية", "arabic"]:
-    first_message = "أدخل الرقم الأول: "
-    operator_message = "أدخل العملية (+, -, *, /): "
-    second_message = "أدخل الرقم الثاني: "
-    invalid_operator = "عملية غير صحيحة"
-    divide_zero = "لا يمكن القسمة على صفر"
-    result_message = "النتيجة: "
-    print("ggggg")
-else:
-    first_message = "Enter first number: "
-    operator_message = "Enter operator (+, -, *, /): "
-    second_message = "Enter second number: "
-    invalid_operator = "Invalid operator"
-    divide_zero = "Cannot divide by zero"
-    result_message = "Result: "
+from math import isfinite
 
-num1 = float(input(first_message))
-operator = input(operator_message)
-num2 = float(input(second_message))
 
-if operator == "+":
-    result = num1 + num2
+MESSAGES = {
+    "ar": {
+        "title": "آلة حاسبة بسيطة",
+        "choose_language": "اختر اللغة (1 للعربية، 2 للإنجليزية): ",
+        "invalid_language": "الرجاء اختيار 1 أو 2.",
+        "first_number": "أدخل الرقم الأول: ",
+        "operator": "اختر العملية (+، -، *، /): ",
+        "second_number": "أدخل الرقم الثاني: ",
+        "invalid_number": "إدخال غير صالح. أدخل رقمًا مثل 12 أو 3.5.",
+        "invalid_operator": "العملية غير مدعومة. استخدم + أو - أو * أو /.",
+        "division_by_zero": "لا يمكن القسمة على صفر.",
+        "result_overflow": "النتيجة كبيرة جدًا لعرضها.",
+        "result": "النتيجة:",
+    },
+    "en": {
+        "title": "Simple Calculator",
+        "choose_language": "Choose a language (1 for Arabic, 2 for English): ",
+        "invalid_language": "Please choose 1 or 2.",
+        "first_number": "Enter the first number: ",
+        "operator": "Choose an operation (+, -, *, /): ",
+        "second_number": "Enter the second number: ",
+        "invalid_number": "Invalid input. Enter a number such as 12 or 3.5.",
+        "invalid_operator": "Unsupported operation. Use +, -, *, or /.",
+        "division_by_zero": "Cannot divide by zero.",
+        "result_overflow": "The result is too large to display.",
+        "result": "Result:",
+    },
+}
 
-elif operator == "-":
-    result = num1 - num2
 
-elif operator == "*":
-    result = num1 * num2
+def choose_language():
+    """اعرض النتيجة باللغة التي يختارها المستخدم."""
+    while True:
+        choice = input(MESSAGES["ar"]["choose_language"]).strip().lower()
+        if choice == "1":
+            return "ar"
+        if choice == "2":
+            return "en"
+        print(MESSAGES["ar"]["invalid_language"])
 
-elif operator == "/":
-    if num2 != 0:
-        result = num1 / num2
+
+def read_number(prompt, messages):
+    """اقرأ رقمًا صالحًا، واطلبه مجددًا عند وجود خطأ."""
+    while True:
+        try:
+            number = float(input(prompt).strip())
+        except ValueError:
+            print(messages["invalid_number"])
+            continue
+
+        if not isfinite(number):
+            print(messages["invalid_number"])
+            continue
+
+        return number
+
+
+def calculate(first_number, operator, second_number):
+    """نفّذ العملية الحسابية المطلوبة من دون استخدام eval."""
+    if operator == "+":
+        result = first_number + second_number
+    elif operator == "-":
+        result = first_number - second_number
+    elif operator == "*":
+        result = first_number * second_number
+    elif operator == "/":
+        if second_number == 0:
+            raise ZeroDivisionError
+        result = first_number / second_number
     else:
-        result = divide_zero
+        raise ValueError("Unsupported operator")
 
-else:
-    result = invalid_operator
+    if not isfinite(result):
+        raise OverflowError
 
-print(result_message, result)
+    return result
+
+
+def format_result(number):
+    """تجنّب إظهار .0 عندما تكون النتيجة عددًا صحيحًا."""
+    if number.is_integer():
+        return str(int(number))
+    return str(number)
+
+
+def main():
+    """شغّل الآلة الحاسبة من سطر الأوامر."""
+    language = choose_language()
+    messages = MESSAGES[language]
+
+    print(f"\n=== {messages['title']} ===")
+    first_number = read_number(messages["first_number"], messages)
+    operator = input(messages["operator"]).strip()
+
+    if operator not in {"+", "-", "*", "/"}:
+        print(messages["invalid_operator"])
+        return
+
+    second_number = read_number(messages["second_number"], messages)
+
+    try:
+        result = calculate(first_number, operator, second_number)
+    except ZeroDivisionError:
+        print(messages["division_by_zero"])
+        return
+    except OverflowError:
+        print(messages["result_overflow"])
+        return
+
+    print(f"{messages['result']} {format_result(result)}")
+
+
+if __name__ == "__main__":
+    main()
