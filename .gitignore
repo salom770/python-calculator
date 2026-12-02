@@ -1,0 +1,16 @@
+# ملفات بايثون
+__pycache__/
+*.py[cod]
+
+# بيئات التطوير
+.venv/
+venv/
+env/
+
+# إعدادات المحررات المحلية
+.vscode/
+.idea/
+
+# ملفات النظام
+.DS_Store
+Thumbs.db
