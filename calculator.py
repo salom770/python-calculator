@@ -6,8 +6,8 @@ from math import isfinite
 MESSAGES = {
     "ar": {
         "title": "آلة حاسبة بسيطة",
-        "choose_language": "اختر اللغة (1 للعربية، 2 للإنجليزية): ",
-        "invalid_language": "الرجاء اختيار 1 أو 2.",
+        "choose_language": "اختر اللغة / Choose a language (1 للعربية / 2 for English): ",
+        "invalid_language": "يرجى اختيار 1 أو 2 / Please choose 1 or 2.",
         "first_number": "أدخل الرقم الأول: ",
         "operator": "اختر العملية (+، -، *، /): ",
         "second_number": "أدخل الرقم الثاني: ",
@@ -85,7 +85,7 @@ def format_result(number):
     """تجنّب إظهار .0 عندما تكون النتيجة عددًا صحيحًا."""
     if number.is_integer():
         return str(int(number))
-    return str(number)
+    return format(number, ".15g")
 
 
 def main():
