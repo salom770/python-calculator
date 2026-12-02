@@ -34,7 +34,7 @@ MESSAGES = {
 
 
 def choose_language():
-    """اعرض النتيجة باللغة التي يختارها المستخدم."""
+    """اطلب من المستخدم اختيار لغة الواجهة."""
     while True:
         choice = input(MESSAGES["ar"]["choose_language"]).strip().lower()
         if choice == "1":
