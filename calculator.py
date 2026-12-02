@@ -7,7 +7,7 @@ if language in ["عربي", "العربية", "arabic"]:
     invalid_operator = "عملية غير صحيحة"
     divide_zero = "لا يمكن القسمة على صفر"
     result_message = "النتيجة: "
-
+    print("ggggg")
 else:
     first_message = "Enter first number: "
     operator_message = "Enter operator (+, -, *, /): "
