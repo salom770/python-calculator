@@ -1,21 +1,56 @@
-# Python Calculator
+# آلة حاسبة بسيطة بلغة بايثون
 
-My first Python project built while learning Python.
+مشروع تعليمي صغير يساعد المبتدئين على تعلّم أساسيات بايثون من خلال آلة حاسبة تعمل من سطر الأوامر. تدعم الواجهة العربية والإنجليزية، وتبدأ بالعربية.
 
-## Features
+## المزايا
 
-- Addition
-- Subtraction
-- Multiplication
-- Division
+- الجمع والطرح والضرب والقسمة.
+- اختيار لغة الواجهة عند بدء التشغيل.
+- التحقق من الأرقام المدخلة وإتاحة إعادة المحاولة عند الخطأ.
+- تنبيه واضح عند محاولة القسمة على صفر.
+- لا يحتاج إلى تثبيت مكتبات إضافية.
 
-## What I Learned
+## المتطلبات
 
-- Variables
-- Input and output
-- Conditions
-- Basic Python operations
+- تثبيت Python 3.
 
-## Language
+## التشغيل
 
-Python
+نزّل المشروع وافتح مجلده:
+
+\`\`\`bash
+git clone https://github.com/salom770/python-calculator.git
+cd python-calculator
+\`\`\`
+
+شغّل البرنامج على Windows:
+
+\`\`\`powershell
+py calculator.py
+\`\`\`
+
+أو على macOS وLinux:
+
+\`\`\`bash
+python3 calculator.py
+\`\`\`
+
+اختر 1 لاستخدام الواجهة العربية أو 2 للإنجليزية، ثم أدخل الرقمين والعملية المطلوبة. العمليات المتاحة هي \`+\` و\`-\` و\`*\` و\`/\`.
+
+## ملفات المشروع
+
+\`\`\`text
+python-calculator/
+├── calculator.py    # البرنامج
+├── README.md        # دليل الاستخدام
+├── CONTRIBUTING.md  # دليل المساهمة
+└── .gitignore       # ملفات محلية لا تُرفع إلى Git
+\`\`\`
+
+## المساهمة
+
+يسعدنا استقبال التحسينات والأسئلة، حتى لو كانت هذه أول مساهمة لك. اطلع على [دليل المساهمة](CONTRIBUTING.md) لمعرفة الخطوات.
+
+## الترخيص
+
+لم يُحدَّد ترخيص للمشروع بعد.
